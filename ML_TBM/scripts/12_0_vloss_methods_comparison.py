@@ -29,7 +29,7 @@ def clean_settlement(s):
 
 def run_vloss_comparison():
     print("=" * 85)
-    print("--- START ANALIZY PORÓWNAWCZEJ V_LOSS (4 METODY: GAUSS, CAŁKA, STAT, KRIGING) ---")
+    print("--- START ANALIZY PORÓWNAWCZEJ V_LOSS (4 METODY: GAUSS, CAŁKA, STAT, RBF) ---")
     print("=" * 85)
     
     if not os.path.exists(PATHS['tbm']) or not os.path.exists(PATHS['sensors']):
@@ -43,12 +43,12 @@ def run_vloss_comparison():
     df_sensors['date'] = pd.to_datetime(df_sensors['date']).dt.date
     
     v_tunnel = (np.pi * SHIELD_DIAMETER**2) / 4
-    x_grid = np.linspace(-WINDOW_TRANS, WINDOW_TRANS, 200) # Siatka dla Krigingu
+    x_grid = np.linspace(-WINDOW_TRANS, WINDOW_TRANS, 200) # Siatka dla interpolacji RBF
     
     report_list = []
 
     # Nagłówek tabeli w terminalu
-    print(f"{'Ring':<6} | {'A: Gauss':<15} | {'B: Całka':<15} | {'C: Stat':<15} | {'D: Kriging':<15}")
+    print(f"{'Ring':<6} | {'A: Gauss':<15} | {'B: Całka':<15} | {'C: Stat':<15} | {'D: RBF':<15}")
     print("-" * 85)
 
     for idx in range(len(df_tbm)):
@@ -124,7 +124,7 @@ def run_vloss_comparison():
         except:
             pass
 
-        # --- METODA D: KRIGING RBF ---
+        # --- METODA D: RBF ---
         # Usunięto if len(x) >= 6 - teraz Rbf liczy na tym co jest, tak jak Twój stary kod
         try:
             rbf = Rbf(x, y, function='multiquadric', smooth=0.1)
@@ -165,7 +165,7 @@ def run_vloss_comparison():
         print("-" * 55)
         
         for col, name in zip(['A_Vloss', 'B_Vloss', 'C_Vloss', 'D_Vloss'], 
-                             ['A (Gauss)', 'B (Całka)', 'C (Stat)', 'D (Kriging)']):
+                             ['A (Gauss)', 'B (Całka)', 'C (Stat)', 'D (RBF)']):
             mean_val = df_res[col].mean()
             med_val = df_res[col].median()
             std_val = df_res[col].std()
@@ -182,4 +182,4 @@ def run_vloss_comparison():
         print("\nBrak wyników do podsumowania.")
 
 if __name__ == "__main__":
-    run_vloss_comparison()
+    run_vloss_comparison()

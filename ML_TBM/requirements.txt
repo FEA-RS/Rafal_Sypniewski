@@ -1,0 +1,14 @@
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+scikit-learn
+xgboost
+torch
+joblib
+pyproj
+sqlalchemy
+psycopg2-binary
+pyarrow
+openpyxl

@@ -12,17 +12,18 @@ The model was verified through rigorous **mesh convergence tests** for both doma
 * **Simulation Type:** One-way coupled Fluid-Structure Interaction (FSI).
 * **CFD Setup:** RANS equations with the **SST $k-\omega$** turbulence model to capture flow separation.
 * **Structural Setup:** Linear static analysis using the **Huber-Mises-Hencky (HMH)** hypothesis.
+* **Material:** Structural steel ($R_e = 250\text{ MPa}$, $E = 200\text{ GPa}$).
 * **Tools:** SolidWorks (CAD), ANSYS Fluent (CFD), ANSYS Mechanical (FEA).
 * **Meshing:** Hybrid Mosaic Hexcore for the fluid domain and high-order (2nd order) Hex/Tetra elements for the structure.
 
 ## Key Results
 Analysis confirmed the structure remains in the elastic range under design loads.
 
-| Parameter | Result | Limit | 
+| Parameter | Result | Reference |
 | :--- | :--- | :--- |
-| **Max Pressure (CFD)** | $1407.90 \text{ Pa}$ | N/A | 
-| **Max HMH Stress** | $205.68 \text{ MPa}$ | 
-| **Max Displacement** | $17.04 \text{ mm}$ | 
+| **Max Pressure (CFD)** | $1407.90 \text{ Pa}$ | – |
+| **Max HMH Stress** | $205.68 \text{ MPa}$ (base of the post) | $R_e = 250 \text{ MPa}$ → **SF = 1.22** |
+| **Max Displacement** | $17.04 \text{ mm}$ (X-axis) | – |
 
 ![Stress Map](./images/stress_map.png) 
 *Figure 1: HMH stress distribution under* $47 \text{ m/s}$ *wind load.*

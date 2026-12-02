@@ -1,39 +1,39 @@
 
-# 2D Finite Element Analysis: Steady\-State Thermal Conduction
-# 1. Problem Definition & Objectives
+# 2D Finite Element Analysis: Steady-State Thermal Conduction
+## 1. Problem Definition & Objectives
 
-This project implements a custom **Finite Element Method (FEM)** solver to analyze steady\-state heat distribution in an L\-shaped thermal conductor (radiator). The primary engineering goal is to find the required arm length $L$ such that the average temperature at the free end (Edge B) does not exceed $40^{\circ } \textrm{C}$ .
+This project implements a custom **Finite Element Method (FEM)** solver to analyze steady-state heat distribution in an L-shaped thermal conductor (radiator). The primary engineering goal is to find the required arm length $L$ such that the average temperature at the free end (Edge B) does not exceed $40^{\circ } \textrm{C}$ .
 
 
 **Key Parameters**:
 
 
-\* **Constant Temperature (Dirichlet BC)**: $130^{\circ } \textrm{C}$ on the right edge.
+* **Constant Temperature (Dirichlet BC)**: $130^{\circ } \textrm{C}$ on the right edge.
 
 
-\* **Convection (Robin BC)**: Ambient temperature $T_c =20^{\circ } \textrm{C}$ and heat transfer coefficient $h=85{\;\textrm{W/(m}}^2 \cdot \textrm{K)}$ .
+* **Convection (Robin BC)**: Ambient temperature $T_c =20^{\circ } \textrm{C}$ and heat transfer coefficient $h=85{\;\textrm{W/(m}}^2 \cdot \textrm{K)}$ .
 
 
-\* Conductivity ( $k_x ,k_y$ ): $55\;\textrm{W/(m}\cdot \textrm{K)}$ .
+* Conductivity ( $k_x ,k_y$ ): $55\;\textrm{W/(m}\cdot \textrm{K)}$ .
 
 
 ![Problem Geometry](images/geometry_setup.png)
 
 
-\*Figure 1: Analyzed domain and boundary conditions.\*
+*Figure 1: Analyzed domain and boundary conditions.*
 
-# 2. Mathematical Formulation
+## 2. Mathematical Formulation
 
-The solver utilizes **9\-node quadrilateral elements** with quadratic shape functions to ensure high accuracy. 
+The solver utilizes **9-node quadrilateral elements** with quadratic shape functions to ensure high accuracy. 
 
-## Symbolic Shape Functions
+### Symbolic Shape Functions
 
-The shape functions \$N(s,t)\$ are derived symbolically using a polynomial base:
+The shape functions $N(s,t)$ are derived symbolically using a polynomial base:
 
 
  $P(s,t)=[1,s,t,st,s^2 ,t^2 ,s^2 t,st^2 ,s^2 t^2 ]$ .
 
-# Symbolic Calculations
+### Symbolic Calculations
 ```matlab
 %% Obliczenia symboliczne 
 syms s t a b real
@@ -85,7 +85,7 @@ N_lewa = subs(N, s, -a);
 Ka_lewa_sym = -int(alpha * (N_lewa' * N_lewa), t, -b, b);
 Rb_lewa_sym = int(beta * N_lewa', t, -b, b);
 ```
-# Numerical Calculations
+### Numerical Calculations
 ```matlab
 
 %% Obliczenia numeryczne
@@ -133,14 +133,14 @@ Ka_l_num = double(Ka_temp);
 Rb_temp = subs(Rb_lewa_sym, b, b_val); Rb_temp = subs(Rb_temp, h, h_val); Rb_temp = subs(Rb_temp, Tc, Tc_val);
 Rb_l_num = double(Rb_temp);
 ```
-# 3. Discretization & Mesh Convergence
+## 3. Discretization & Mesh Convergence
 
 A mesh convergence study was performed to ensure the solution's accuracy. The average temperature at Edge B was evaluated for different element sizes.  
 
 |      |      |      |      |      |
 | :-- | :-- | :-- | :-- | :-- |
 | **Iteration** <br>  | **Elements** <br>  | **Size \[m\]** <br>  | **Temp at B \[∘C\]** <br>  | **Relative Error \[%\]** <br>   |
-| 1 <br>  | 8 <br>  | 0.01 <br>  | 86.46 <br>  | \- <br>   |
+| 1 <br>  | 8 <br>  | 0.01 <br>  | 86.46 <br>  | - <br>   |
 | 2 <br>  | 32 <br>  | 0.005 <br>  | 86.428 <br>  | 0.037% <br>   |
 | 3 <br>  | 128 <br>  | 0.0025 <br>  | 86.42 <br>  | 0.009% <br>   |
 |      |      |      |      |       |
@@ -265,7 +265,7 @@ for e = 1:num_elems
     text(nodes_x(id_srodek), nodes_y(id_srodek), num2str(e), 'Color', 'r', 'FontSize', 12, 'HorizontalAlignment', 'center');
 end
 ```
-# 4. Assembly & Solver Implementation
+## 4. Assembly & Solver Implementation
 
 The global stiffness matrix $K_{global}$ is assembled by aggregating element matrices. Dirichlet boundary conditions are enforced using the penalty method with a tolerance of $10^{15}$ . 
 
@@ -350,7 +350,7 @@ for k = 1:length(nodes_dirichlet)
     F_global(id) = tolerance_dirichlet * T_wb;
 end
 ```
-# 5. Results & Visualization
+## 5. Results & Visualization
 
 For the final design length of $13\textrm{cm}$ , the radiator successfully meets the objective:  
 
@@ -361,7 +361,7 @@ For the final design length of $13\textrm{cm}$ , the radiator successfully meets
 ![Steady-state temperature distribution](images/thermal_results.png)
 
 
-Figure 3: Steady\-state temperature distribution
+Figure 3: Steady-state temperature distribution
 
 ```matlab
 %% Rozwiązanie i wyniki
@@ -421,12 +421,12 @@ for e = 1:num_elems
 end
 toc 
 ```
-# 6. Validation: MATLAB vs. Ansys
+## 6. Validation: MATLAB vs. Ansys
 
-To verify the custom solver, the results were compared against professional **Ansys Steady\-State Thermal** software.  
+To verify the custom solver, the results were compared against professional **Ansys Steady-State Thermal** software.  
 
--  **MATLAB Solver (9\-node):** $38.062^{\circ } \textrm{C}$ .   
--  **Ansys (8\-node):** $38.065^{\circ } \textrm{C}$ .   
+-  **MATLAB Solver (9-node):** $38.062^{\circ } \textrm{C}$ .   
+-  **Ansys (8-node):** $38.065^{\circ } \textrm{C}$ .   
 -  **Relative Error:** $0.008\%$ .   
 
 The negligible difference confirms that the manual FEM implementation accurately represents the physical phenomenon.  

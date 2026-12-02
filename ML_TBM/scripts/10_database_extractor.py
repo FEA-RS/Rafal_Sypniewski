@@ -4,11 +4,12 @@ import os
 import re
 
 # --- KONFIGURACJA ---
-DB_USER = "postgres"
-DB_PASS = "imgpan"
-DB_HOST = "localhost"
-DB_PORT = "5432"
-DB_NAME = "magisterka_tbm"
+# Dane logowania do bazy czytane ze zmiennych środowiskowych (bez hasła w kodzie)
+DB_USER = os.getenv("DB_USER", "postgres")
+DB_PASS = os.environ["DB_PASS"]
+DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_PORT = os.getenv("DB_PORT", "5432")
+DB_NAME = os.getenv("DB_NAME", "magisterka_tbm")
 
 PATH_SAVE = r"D:\%PRACA_MAGISTERSKA\data\interim"
 
@@ -106,4 +107,4 @@ def extract_data_to_parquet():
     print(f"Ringi: {len(df_tbm)}, Kolumny geologii: {[c for c in df_tbm.columns if c.startswith('soil_')]}")
 
 if __name__ == "__main__":
-    extract_data_to_parquet()
+    extract_data_to_parquet()

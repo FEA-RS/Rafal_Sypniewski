@@ -18,7 +18,7 @@ Structural design and numerical verification of the carbon-fibre sandwich bulkhe
 * **Iteration 1** – uniform layup: stress concentrations with **IRF > 2.1** in the central bulkhead region.
 * **Iteration 2** – modified bulkhead geometry (three new bulkheads) and adjusted stacking sequence: overall stiffness improved, but new concentrations appeared near the hoisting points.
 * **Iteration 3** – adjusted bulkhead positions and an added small cantilever bulkhead in front of the helmsman.
-* **Final decision** – the remaining local exceedances (IRF slightly above 1.0) were, by a joint team decision, flagged for **local manual reinforcement** (carbon patches) during production instead of adding another global ply, to keep the boat light.
+* **Final decision** – over the three iterations the over-stressed zones (IRF > 1) shrank from most of the hull to a single small area (peak IRF ≈ 2.0). After consulting the team's composites specialist, I decided to cover it with a **local carbon patch** during vacuum bagging instead of thicker bulkheads or another global ply, to keep the boat light.
 * **Design-to-Manufacture** – the final model provided the **layup schedule** for hand lay-up and vacuum infusion, prepared together with the production team.
 
 ![Final Bulkhead](./images/final_bulkhead.png)
@@ -27,4 +27,4 @@ Structural design and numerical verification of the carbon-fibre sandwich bulkhe
 ## Project Structure
 * `Composite_Bulkhead_Analysis.md` – detailed technical report: ACP workflow, load cases and the three design iterations.
 * `Modelowanie i symulacja kompozytów w Ansys ACP.pdf` – presentation: composite modelling workflow in Ansys ACP (Polish).
-* `analiza strukturalna grodzi kompozytowych w łdozi solarnej Delta.pdf` – presentation: structural analysis of the Delta bulkhead system (Polish).
+* `analiza strukturalna grodzi kompozytowych w łodzi solarnej Delta.pdf` – presentation: structural analysis of the Delta bulkhead system (Polish).

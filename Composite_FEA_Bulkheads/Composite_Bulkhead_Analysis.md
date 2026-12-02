@@ -55,7 +55,7 @@ Simulating a drop from height, where a pressure of **$40\text{ kPa}$** acts on a
 
 ---
 
-# 4. Iterative Design Process 
+## 4. Iterative Design Process 
 
 ### Failure Criteria & Manufacturing Link
 The models were analyzed based on selected composite strength theories, which are grounded in engineering applications and established literature:
@@ -72,7 +72,7 @@ The first model utilized a uniform layup across the bulkheads. Results showed si
 *Figure 6: Iteration 1 IRF map.*
 
 ### Iteration 2: Geometric Refinement
-In response to the failure zones, the geometry of the bulkheads was modified and 3 of them were new, and the stacking sequence was adjusted in Ansys ACP. While the overall stiffness improved, new stress concentrations appeared near the hoisting points due to the changed load paths.
+In response to the failure zones, the bulkhead geometry was modified (including three new bulkheads) and the stacking sequence was adjusted in Ansys ACP. While the overall stiffness improved, new stress concentrations appeared near the hoisting points due to the changed load paths.
 
 ![Iteration 2 Results](images/iteration2_results.png)
 
@@ -81,7 +81,9 @@ In response to the failure zones, the geometry of the bulkheads was modified and
 ### Iteration 3: Final Design & Strategic Trade-offs
 In the final iteration, the bulkhead position was adjusted, and a small cantilever bulkhead was added in front of the helmsman.
 
-**The Engineering Decision**: Instead of introducing heavy additional bulkheads or another global carbon ply (which would compromise the boat's energy efficiency), the simulation phase was concluded with a pragmatic manufacturing plan. These coordinates were flagged for **local manual reinforcement** (carbon patches) during the vacuum bagging process.
+After this iteration the over-stressed zones (IRF > 1), which in the earlier iterations covered most of the hull, were reduced to a single small area with a peak IRF of about 2.0.
+
+**The Engineering Decision**: Instead of introducing heavy additional bulkheads or another global carbon ply (which would compromise the boat's energy efficiency), I decided — after consulting the team's composites specialist — to conclude the simulation phase with a pragmatic manufacturing plan. This area was flagged for **local manual reinforcement** (a carbon patch) during the vacuum bagging process.
 
 ![Final Results](images/iteration3_results.png)
 
@@ -94,7 +96,7 @@ The final optimized design served as the **Layup Schedule** for the production t
 ## 5. Conclusion & Final Validation
 The structural analysis of the "Delta" solar boat bulkheads successfully integrated interdisciplinary data from **Ansys Fluent CFD** into a high-fidelity **Ansys ACP** model. By employing the **Inertia Relief** method, the simulation accurately captured the boat's response to extreme maneuvers and impacts without the risks of over-constraining the model.
 
-The iterative design process (Iterations 1-3) progressively improved the laminate and the bulkhead layout. The joint team decision to conclude the simulation phase with a localized Inverse Reserve Factor slightly above 1.0 — and to address it through **targeted manual reinforcements** instead of global thickening — kept the structure light, which matters for the energy efficiency of a solar boat.
+The iterative design process (Iterations 1-3) progressively improved the laminate and the bulkhead layout. Concluding the simulation phase with a single small over-stressed area (peak IRF ≈ 2.0) and addressing it with a **targeted manual reinforcement** instead of global thickening — a decision made after consulting the team's composites specialist — kept the structure light, which matters for the energy efficiency of a solar boat.
 
 ![Finished Bulkheads](images/final_bulkhead.png)
 

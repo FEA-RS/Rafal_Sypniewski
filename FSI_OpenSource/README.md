@@ -94,6 +94,16 @@ reconstructPar
 
 *Figure 9: Von Mises stress – whole structure (left) and stress concentration at the base of the post (right).*
 
+## Cross-Check with the Ansys Version
+The same case was solved earlier in Ansys Fluent + Ansys Mechanical ([FSI_Solar](../FSI_Solar/)). The open-source results are lower, and most of the gap is explained by the pressure-unit issue described below: `simpleFoam` writes kinematic pressure ($p/\rho$), so the mapped loads were too small by a factor of $\rho \approx 1.225$. In a linear static analysis the response scales with the load, so the corrected values can be estimated directly:
+
+| Quantity | Ansys | OpenFOAM + CalculiX | Corrected (× 1.225) | Difference vs. Ansys |
+| :--- | :--- | :--- | :--- | :--- |
+| Max von Mises stress | $205.7\ \text{MPa}$ | $156\ \text{MPa}$ | $\approx 191\ \text{MPa}$ | $\approx 7\%$ |
+| Max displacement | $17.0\ \text{mm}$ (X-axis) | $13.0\ \text{mm}$ (wind direction) | $\approx 15.9\ \text{mm}$ | $\approx 7\%$ |
+
+The remaining difference is consistent with the coarser, confined CFD domain and the missing prism layers listed below. The correction is an estimate (the open-source model also includes gravity), not a re-run.
+
 ## Known Limitations & Next Steps
 The project focused on mastering the open-source toolchain, so several simplifications were accepted. If I were to repeat the case, I would:
 

@@ -1,6 +1,9 @@
 # Rafał Sypniewski | CAE & Simulation Portfolio
 
-Mechanical Engineer specializing in bridging FEA simulations with Python/ML automation and custom numerical solvers.
+Mechanical Engineer specializing in Finite Element Analysis, verification of simulation results and Python automation of engineering workflows.
+
+* **Education:** MSc in Mechanical Engineering (specialization: Computer Science in Mechanical Engineering), AGH University of Krakow, 2026 — thesis awarded in the faculty's best master's thesis competition (2025/2026).
+* **Current role:** Engineering Specialist at the Strata Mechanics Research Institute, Polish Academy of Sciences (IMG PAN) — technical design documentation, engineering calculation tools and Python data workflows.
 
 ---
 
@@ -12,19 +15,18 @@ Mechanical Engineer specializing in bridging FEA simulations with Python/ML auto
 * **Programming:** Python (Pandas, NumPy, Scikit-learn, XGBoost, PyTorch, Matplotlib), MATLAB (Numerical Solvers, Symbolic Math, Visualization), SQL, Linux (Ubuntu/WSL).
 * **CAD:** NX (Siemens), Autodesk Fusion, SolidWorks, Inventor, FreeCAD.
 * **Data Science:** Feature Engineering, Large-scale measurement data processing (Parquet), SQL-based RDBMS, GPU Acceleration (CUDA).
+
 ---
 
-## Key Projects (Project Highlights)
-
-I specialize in bridging the gap between **Classical Finite Element Analysis** and **Modern Data Science**. My work focuses on structural integrity, thermal management, and engineering process automation.
+## Key Projects
 
 | Project | Engineering & Technical Focus | Tech Stack | Resources |
 | :--- | :--- | :--- | :--- |
-| **ML for TBM Settlement Prediction** | End-to-end pipeline for **surface settlement ($V_{loss}$)** prediction from real-world TBM telemetry: SQL/Parquet ETL, 4-method geostatistical ground truth, feature engineering, and a Linear/Random Forest/XGBoost/LSTM model benchmark. | Python, SQL, PyTorch, GPU | [Explore](./ML_TBM/) |
-| **High-Order FEM Thermal Solver** | Built a steady-state thermal solver from scratch using **9-node quadrilateral elements**. Includes manual **Global Stiffness Matrix** assembly. Verified vs. Ansys with a relative error of **0.008%**. | MATLAB, Ansys Mechanical | [Explore](./FEM_Thermal_Solver/) |
-| **Composite FEA simulation of Bulkheads** | Structural optimization of bulkhead systems for racing boats. Implemented complex **laminate layups** and sandwich structures using **Ansys ACP** to maximize stiffness-to-weight ratio. | Ansys ACP, Fusion 360 | [Explore](./Composite_FEA_Bulkheads/) |
-| **Wind-Load FSI Analysis** | Coupled **Fluid-Structure Interaction (FSI)** simulations. Mapping pressure fields from **Ansys Fluent** to mechanical structures to evaluate stress and SF under extreme wind conditions. | Ansys Fluent, Ansys Mechanical | [Explore](./FSI_Solar/) |
-| **Open-Source FSI Workflow** | The same wind-load FSI case rebuilt with **open-source tools only**: OpenFOAM meshing and CFD (snappyHexMesh, simpleFoam, k-ω SST) on Linux with an 8-core MPI run, pressure mapped onto a **CalculiX** model. Documents known limitations and next steps. | OpenFOAM, CalculiX/PrePoMax, ParaView, FreeCAD | [Explore](./FSI_OpenSource/) |
+| **Wind-Load FSI Analysis of a PV Structure** (BSc thesis) | One-way **Fluid-Structure Interaction**: pressure field from **Ansys Fluent** mapped onto a steel structure in **Ansys Mechanical**; linear static strength check (HMH, safety factor) under a 47 m/s gust, with mesh-convergence studies on both domains. | Ansys Fluent, Ansys Mechanical, SolidWorks | [Explore](./FSI_Solar/) |
+| **High-Order FEM Thermal Solver** | Steady-state thermal solver built from scratch with **9-node quadrilateral elements** and manual **global stiffness matrix** assembly. Verified against Ansys with a relative error of **0.008%**. | MATLAB, Ansys Mechanical | [Explore](./FEM_Thermal_Solver/) |
+| **Composite Bulkheads — AGH Solar Boat "Delta"** | Bulkhead geometry, placement and ply-by-ply **sandwich laminate** in **Ansys ACP**; CFD-based load cases with inertia relief and three design iterations, ending in the layup schedule for production. | Ansys ACP, Ansys Mechanical, SolidWorks | [Explore](./Composite_FEA_Bulkheads/) |
+| **Engineering Data & ML Pipeline — TBM Ground Volume Loss** (MSc thesis) | End-to-end pipeline on real TBM telemetry and geodetic monitoring: SQL/Parquet ETL, $V_{loss}$ target reconstructed with 4 competing methods, feature engineering, and a Linear/Random Forest/XGBoost/LSTM benchmark. | Python, PostgreSQL, PyTorch | [Explore](./ML_TBM/) |
+| **Open-Source FSI Workflow** | The same wind-load case rebuilt with **open-source tools only**: OpenFOAM (snappyHexMesh, simpleFoam, k-ω SST) on Linux with an 8-core MPI run, pressure mapped onto a **CalculiX** model, and a cross-check against the Ansys results. | OpenFOAM, CalculiX/PrePoMax, ParaView, FreeCAD | [Explore](./FSI_OpenSource/) |
 
 --- 
 

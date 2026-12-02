@@ -23,7 +23,6 @@ Raw geodetic sheets and TBM PLC exports → coordinate system unification (PL-20
 
 ![ERD Diagram](./figures/sql_schema.png)
 *Figure: Relational schema (ERD) of the PostgreSQL database — `tbm_telemetry`, `monitoring_readings`, `sensors_metadata`.*
-<!-- TODO: swap in the actual ERD export if you want it here (Rys. 3.2 in the thesis) -->
 
 ### 2. Ground-truth estimation — 4 competing methods
 $V_{loss}$ is not directly measured — it has to be reconstructed from sparse geodetic points. Four methods were implemented and statistically compared:
@@ -55,7 +54,6 @@ Chronological split (no shuffling — this is a spatio-temporal process): **trai
 
 ![Model comparison](./figures/lstm_REPRODUCED_v11.png)
 *Figure: Chronological prediction response — LSTM vs. ground truth ($V_{loss}$), train/test split at ring 225.*
-<!-- TODO: point this at whichever run (v1–v12) matches your final reported metrics if it's not v11 -->
 
 ## Key Results
 * **MLR and Random Forest fail to generalize** — MLR collapses to $R^2 < 0$ on the test set; Random Forest overfits almost perfectly on training data ($R^2 = 0.978$) but drops to $R^2 = 0.018$ out-of-sample.
@@ -72,10 +70,29 @@ Chronological split (no shuffling — this is a spatio-temporal process): **trai
 ## Project Structure
 ```
    ML_TBM/
-   ├── figures/   # Model prediction plots, correlation matrix, DB schema
-   ├── reports/   # Generated text reports per pipeline stage
-   └── scripts/   # ETL → geostatistics → feature engineering → modeling
+   ├── figures/          # Model prediction plots, correlation matrix, DB schema
+   ├── reports/          # Generated text reports per pipeline stage
+   ├── scripts/          # ETL → V_loss target generation → feature engineering → modeling
+   │   └── archive/      # Early exploratory scripts, kept for reference
+   └── requirements.txt
 ```
+
+### Pipeline scripts
+| Stage | Script(s) | What it does |
+|---|---|---|
+| ETL – monitoring | `01`, `02` | Sensor coordinates (PL-2000 → WGS84) and import of raw geodetic readings |
+| ETL – data quality | `04`, `05`, `06` | Detection and repair of mismatched sensor IDs, metadata synchronisation, final cleaning before the SQL import |
+| ETL – TBM | `07`, `08`, `09` | TBM operational parameters and shield position aggregated per ring, merged into an SQL-ready table |
+| Database export | `10` | PostgreSQL → Parquet export, geological layers parsed into numerical features |
+| Readings preparation | `11`, `11b`, `11c` | Gap interpolation of readings (two variants), spatial audit of sensor coverage per ring, diagnostics |
+| $V_{loss}$ target | `12_0`, `12_1`, `12_rbf` | Comparison of the 4 target-generation methods; final Method B (trapezoidal integration); Method D (RBF) |
+| Features | `13`, `13_1` | Spearman collinearity analysis and merge of TBM features with the target into the ML dataset |
+| Models | `14a`–`14d`, `15` | MLR, Random Forest, XGBoost and LSTM training and evaluation; reproduction of the selected LSTM run |
+
+> **Note:** code comments and console output are in Polish.
+
+## Data Availability
+The raw construction-site data (geodetic monitoring and TBM telemetry) is not public, so the scripts are shared for reference and cannot be run end-to-end. File paths in the scripts point to the original local project folder, and database credentials are read from environment variables (`DB_USER`, `DB_PASS`, `DB_HOST`, `DB_PORT`, `DB_NAME`).
 
 ## Limitations & Future Work
 * Temporal resolution mismatch: TBM telemetry is logged at ~1 Hz, but geodetic settlement readings are sparse and discrete — richer, denser surface monitoring (automated total stations, fiber-optic sensors) would likely unlock better short-term dynamics modeling.
@@ -83,5 +100,5 @@ Chronological split (no shuffling — this is a spatio-temporal process): **trai
 * Planned direction: enriching the feature space with continuous geotechnical parameters (deformation modulus, cohesion, friction angle) instead of categorical soil layers, and exploring hybrid architectures (CNN-LSTM, GNN) that combine spatial and sequential feature extraction.
 
 ---
-Full methodology, literature review and mathematical derivations are documented in the thesis (`docs/thesis.pdf` — add it here if you want the repo to be self-contained).
+Full methodology, literature review and mathematical derivations are documented in the M.Sc. thesis (available on request).
 

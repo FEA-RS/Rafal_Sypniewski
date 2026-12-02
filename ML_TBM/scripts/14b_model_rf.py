@@ -94,7 +94,7 @@ def run_rf_pipeline():
     os.makedirs(os.path.dirname(PATH_FIG_OUT), exist_ok=True)
     plt.figure(figsize=(15, 6))
     plt.plot(rings, y, color='gray', linestyle='-', linewidth=1, alpha=0.3)
-    plt.scatter(rings, y, color='black', marker='o', s=15, alpha=0.6, label='Wartość rzeczywista (Kriging)')
+    plt.scatter(rings, y, color='black', marker='o', s=15, alpha=0.6, label='Wartość rzeczywista (Metoda B)')
     plt.scatter(rings_train, y_pred_train, color='royalblue', marker='x', s=25, alpha=0.8, label='Predykcja - Trening')
     plt.scatter(rings_test, y_pred_test, color='crimson', marker='*', s=40, alpha=0.9, label='Predykcja - Test')
     plt.axvline(x=SPLIT_RING, color='darkgreen', linestyle='--', linewidth=2.5, label=f'Granica podziału ({SPLIT_RING})')

@@ -105,7 +105,7 @@ def run_linear_pipeline():
     plt.figure(figsize=(15, 6))
     
     plt.plot(rings_all, df['D_Vloss'], color='gray', linestyle='-', linewidth=1, alpha=0.3)
-    plt.scatter(rings_all, df['D_Vloss'], color='black', marker='o', s=15, alpha=0.6, label='Wartość rzeczywista (Kriging)')
+    plt.scatter(rings_all, df['D_Vloss'], color='black', marker='o', s=15, alpha=0.6, label='Wartość rzeczywista (Metoda B)')
     plt.scatter(rings_train, y_pred_train, color='royalblue', marker='x', s=25, alpha=0.8, label='Predykcja - Zbiór Treningowy')
     plt.scatter(rings_test, y_pred_test, color='crimson', marker='*', s=40, alpha=0.9, label='Predykcja - Zbiór Testowy')
     plt.axvline(x=SPLIT_RING, color='darkgreen', linestyle='--', linewidth=2.5, label=f'Granica podziału (Ring {SPLIT_RING})')

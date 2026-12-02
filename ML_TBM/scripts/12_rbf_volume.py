@@ -22,8 +22,8 @@ PATHS = {
 
 os.makedirs(PATHS['out'], exist_ok=True)
 
-def run_kriging_report():
-    print("--- START ANALIZY METODĄ D (KRIGING RBF) ---")
+def run_rbf_report():
+    print("--- START ANALIZY METODĄ D (RBF) ---")
     df_tbm = pd.read_parquet(PATHS['tbm']).sort_values('ring')
     df_sensors = pd.read_parquet(PATHS['sensors'])
     df_tbm['date'] = pd.to_datetime(df_tbm['timestamp']).dt.date
@@ -54,7 +54,7 @@ def run_kriging_report():
         pts['d_long'] = d_lon * np.sin(bearing) + d_lat * np.cos(bearing)
 
         pts_ring = pts[(pts['d_long'] >= WINDOW_LONG[0]) & (pts['d_long'] <= WINDOW_LONG[1]) & (np.abs(pts['d_trans']) <= WINDOW_TRANS)].copy()
-        if len(pts_ring) < 4: continue # Kriging potrzebuje min. kilku punktów
+        if len(pts_ring) < 4: continue # RBF potrzebuje min. kilku punktów
 
         # 2. Peak Tracking + Heave Removal (Clamping)
         def clean_settlement(s):
@@ -67,9 +67,9 @@ def run_kriging_report():
         x_data = pts_peak['d_trans'].values
         y_data = pts_peak['s_mm'].values
 
-        # --- METODA : KRIGING (RBF INTERPOLATION) ---
+        # --- METODA D: INTERPOLACJA RBF ---
         try:
-            # RBF z funkcją multiquadric działa jak Kriging, wygładzając szum (smooth=0.1)
+            # RBF z funkcją multiquadric wygładza szum pomiarowy (smooth=0.1)
             rbf = Rbf(x_data, y_data, function='multiquadric', smooth=0.1)
             y_pred = rbf(x_grid)
             
@@ -82,10 +82,10 @@ def run_kriging_report():
             
             # Zapis wykresu
             plt.figure(figsize=(8,4))
-            plt.fill_between(x_grid, y_pred_clamped, color='purple', alpha=0.2, label='Objętość Vloss (Kriging)')
+            plt.fill_between(x_grid, y_pred_clamped, color='purple', alpha=0.2, label='Objętość Vloss (RBF)')
             plt.scatter(x_data, y_data, color='black', s=10, label='Pomiary (Peak)')
             plt.plot(x_grid, y_pred, 'p--', alpha=0.2, label='Trend RAW')
-            plt.title(f"Ring {int(ring['ring'])} |  Kriging | Vloss: {v_d:.3f}%")
+            plt.title(f"Ring {int(ring['ring'])} |  RBF | Vloss: {v_d:.3f}%")
             plt.gca().invert_yaxis(); plt.grid(True, alpha=0.2); plt.legend()
             plt.savefig(os.path.join(PATHS['out'], f"ring_{int(ring['ring'])}.png")); plt.close()
             
@@ -98,4 +98,4 @@ def run_kriging_report():
     print(f"\nŚredni V_loss (Metoda D): {df_res['D_Vloss'].mean():.3f}%")
 
 if __name__ == "__main__":
-    run_kriging_report()
+    run_rbf_report()

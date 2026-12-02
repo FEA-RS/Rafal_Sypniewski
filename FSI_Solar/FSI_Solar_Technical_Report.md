@@ -33,7 +33,7 @@ A semi-spherical domain was designed to allow for various wind attack angles.
 
 ![CFD Mesh](images/cfd_mesh.png)
 
-*Figure 2: Computational domain and hybrid mesh refinement.*
+*Figure 3: Computational domain and hybrid mesh refinement.*
 
 ---
 
@@ -44,7 +44,7 @@ The CFD simulation provided the pressure field required for structural analysis.
 
 ![Pressure Distribution](images/pressure_distribution.png)
 
-*Figure 3: Aerodynamic pressure distribution (windward and leeward).*
+*Figure 4: Aerodynamic pressure distribution (windward and leeward).*
 
 ---
 
@@ -56,7 +56,7 @@ Pressure loads were mapped onto the structural mesh in ANSYS Mechanical.
 
 ![Stress Results](images/stress_map.png)
 
-*Figure 4: HMH stress distribution under $47 \text{ m/s}$ wind load.*
+*Figure 5: HMH stress distribution under $47 \text{ m/s}$ wind load.*
 
 ---
 
@@ -65,9 +65,9 @@ To ensure numerical stability, convergence tests were performed for both solvers
 
 ![Convergence Plots](images/convergence_study.png)
 
-*Figure 5: Mesh Convergence study as a function of number of elements.*
+*Figure 6: Mesh convergence study as a function of the number of elements.*
 
 ---
 
 ## 6. Conclusion
-The FSI workflow confirmed the design's integrity. Under $47\text{ m/s}$ loads, the safety factor is **1.25** against material yield. The displacement is well within limits, proving the structure's rigidity and functional safety.
+The FSI workflow confirmed the design's integrity. Under $47\text{ m/s}$ loads, the safety factor is **1.22** against material yield ($250 / 205.68$). The displacement is well within limits, proving the structure's rigidity and functional safety.
