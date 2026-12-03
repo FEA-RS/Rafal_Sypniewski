@@ -5,6 +5,8 @@ Structural design and numerical verification of the carbon-fibre sandwich bulkhe
 
 **My role:** geometry and placement of the hull bulkheads and their laminate definition in **Ansys ACP** (layer count and positioning), set-up of the load cases in Ansys Mechanical, and iterative structural verification of the design. The sandwich materials were selected within the team, and the hydrodynamic loads were based on the team's **Ansys Fluent CFD** results.
 
+The analysis was presented at the **62nd AGH Student Scientific Conference** (Hutnicza Konferencja Studenckich Kół Naukowych AGH, 8 May 2025).
+
 ## Engineering Details
 * **Organization**: AGH Solar Boat Team (Section: Construction).
 * **Software**: Ansys ACP (Composite PrepPost), Ansys Mechanical, SolidWorks.
@@ -26,5 +28,5 @@ Structural design and numerical verification of the carbon-fibre sandwich bulkhe
 
 ## Project Structure
 * `Composite_Bulkhead_Analysis.md` – detailed technical report: ACP workflow, load cases and the three design iterations.
-* `Modelowanie i symulacja kompozytów w Ansys ACP.pdf` – presentation: composite modelling workflow in Ansys ACP (Polish).
-* `analiza strukturalna grodzi kompozytowych w łodzi solarnej Delta.pdf` – presentation: structural analysis of the Delta bulkhead system (Polish).
+* `Modelowanie i symulacja kompozytów w Ansys ACP.pdf` – presentation: step-by-step composite modelling workflow in Ansys ACP, using the bulkhead as an example (Polish).
+* `analiza strukturalna grodzi kompozytowych w łodzi solarnej Delta.pdf` – conference presentation (62nd AGH Student Scientific Conference, May 2025): structural analysis of the Delta bulkhead system (Polish).
